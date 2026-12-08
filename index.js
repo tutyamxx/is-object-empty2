@@ -1,6 +1,6 @@
 /**
  *  is-object-empty2 - 📦 Tiny utility to check if a value is a plain empty object in JavaScript and TypeScript
- *  @version: v1.1.3
+ *  @version: v1.1.4
  *  @link: https://github.com/tutyamxx/is-object-empty2
  *  @license: MIT
  **/
@@ -24,8 +24,8 @@
  */
 const isObjectEmpty2 = obj => (!!obj && typeof obj === 'object')
     && !Array.isArray(obj)
-    && !(Object.keys(obj)?.length ?? 0)
-    && !(Object.getOwnPropertySymbols(obj)?.some(s => Object.getOwnPropertyDescriptor(obj, s)?.enumerable) ?? false);
+    && Object.keys(obj).length === 0
+    && !Object.getOwnPropertySymbols(obj).some(symbol => Object.prototype.propertyIsEnumerable.call(obj, symbol));
 
 // --| CommonJS export
 module.exports = isObjectEmpty2;

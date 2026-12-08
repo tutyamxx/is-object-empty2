@@ -93,6 +93,16 @@ describe('isObjectEmpty2', () => {
         expect(isObjectEmpty2(obj)).toBe(false);
     });
 
+    test('Ignores hidden symbols but detects a later enumerable symbol on a null-prototype object', () => {
+        const obj = Object.create(null);
+
+        Object.defineProperty(obj, Symbol('hidden'), { value: 123, enumerable: false });
+        expect(isObjectEmpty2(obj)).toBe(true);
+
+        obj[Symbol('visible')] = 456;
+        expect(isObjectEmpty2(obj)).toBe(false);
+    });
+
     test('Object with multiple Symbol properties is considered non-empty', () => {
         const obj = {};
 

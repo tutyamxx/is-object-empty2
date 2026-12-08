@@ -1,6 +1,6 @@
 {
   "name": "is-object-empty2",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "📦 Tiny utility to check if a value is a plain empty object in JavaScript or TypeScript",
   "main": "index.js",
   "module": "index.js",
@@ -33,6 +33,17 @@
     "jest": "^30.2.0"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "collectCoverageFrom": ["index.js"],
+    "coverageReporters": ["text"],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   }
 }
